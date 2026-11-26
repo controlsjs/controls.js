@@ -988,6 +988,14 @@ ngUserControls['viewmodel_controls_designinfo'] = (function()
           }))
         ]),
 
+        // ngFieldDef_Emails
+        fdtype('ngFieldDef_Emails', '@@', [
+          ng_diType('ngFieldDefAttrs', { DisplayName: 'Attrs', Level: 'basic' }, fdattrvalstring({
+            'ItemSeparator': ng_diString(',', { Level: 'basic' }),
+            'AtSignIfEmpty': ng_diBoolean(false, { Level: 'optional' })
+          }))
+        ]),
+
         // ngFieldDef_IP4
         fdtype('ngFieldDef_IP4', 'IP4', [
           ng_diType('ngFieldDefAttrs', { DisplayName: 'Attrs', Level: 'basic' }, fdattrvalstring())

@@ -675,6 +675,42 @@
     this.DoEditString   = ngfd_EmailEditString;
   }
 
+  function ngfd_EmailsDoTypedValue(v)
+  {
+    var s=ng_toString(v);
+    if(s!='')
+    {
+      var sep=ngVal(this.Attrs['ItemSeparator'], ',');
+      var emails=s.split(sep);
+
+      for(var i in emails)
+      {
+        var email=ng_Trim(emails[i]);
+        if((email !== '') && !ng_isEmail(email)) throw new ngFieldDefException(this, FIELDDEF_ERR, 'viewmodel_err_email', email, null, s);
+      }
+    }
+    return s;
+  }
+
+  /*  Class: ngFieldDef_Emails
+  *  <ngViewModel> Emails string field (based on <ngFieldDef_Email>).
+  *
+  *  Syntax:
+  *    new *ngFieldDef_Emails* ([string id ='', object attrs={}])
+  *
+  *  Parameters:
+  *    id - field id
+  *    attrs - field attributes
+  */
+  window.ngFieldDef_Emails = function(id, attrs)
+  {
+    if(!ng_typeObject(attrs)) attrs={};
+    if(typeof attrs['ItemSeparator']==='undefined') attrs['ItemSeparator']=',';
+
+    ngFieldDef_Email.call(this, id, attrs);
+    this.DoTypedValue = ngfd_EmailsDoTypedValue;
+  }
+
   function ngfd_IP4DoTypedValue(v)
   {
     var s=ng_toString(v);
