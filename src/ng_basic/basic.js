@@ -3382,11 +3382,15 @@ function ng_CallParentEx(cls,method,args) {
 
 // --- ngCookies ---------------------------------------------------------------
 
-function ngSetCookie(name, value, expires, path, domain, secure, escapevalue, samesite)
+function ngSetCookie(name, value, expires, path, domain, secure, escapevalue, samesite, maxage)
 {
   escapevalue = ngVal(escapevalue, true);
   var cookie_string = name+'='+(escapevalue ? ng_URLEncode(value) : value);
-  if (typeof expires !== 'undefined') cookie_string+='; expires='+expires.toGMTString();
+  if ((typeof expires !== 'undefined') && (expires !== null)) cookie_string+='; expires='+expires.toGMTString();
+  if ((typeof maxage !== 'undefined') && (maxage !== null)) {
+    var ma = parseInt(maxage, 10);
+    if (!isNaN(ma)) cookie_string += '; max-age=' + (ma < 0 ? 0 : ma);
+  }
   if(path) cookie_string += '; path='+escape(path);
   cookie_string += '; samesite='+escape(ngVal(samesite,'Lax'));
   if(domain) cookie_string += '; domain='+escape(domain);
